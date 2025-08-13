@@ -1,0 +1,171 @@
+import React, { useState } from 'react';
+
+// --- ENRICHED EVENT DATA ---
+// We've added descriptions, images, and organizers to make the events more informative.
+const richEventsData = [
+  { 
+    id: 1, 
+    date: '2025-09-20', 
+    time: '10:00 AM', 
+    title: 'Introduction to React',
+    description: 'Learn the fundamentals of React, including components, state, and props, in this hands-on workshop for beginners.',
+    organizer: 'CodeMasters Academy',
+    imageUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=1770&auto=format&fit=crop'
+  },
+  { 
+    id: 2, 
+    date: '2025-09-20', 
+    time: '02:00 PM', 
+    title: 'Styling with Tailwind CSS',
+    description: 'Discover how to rapidly build modern websites without ever leaving your HTML, using the utility-first framework Tailwind CSS.',
+    organizer: 'Design Wizards',
+    imageUrl: 'https://images.unsplash.com/photo-1643223993863-3d3bfbee8534?q=80&w=1770&auto=format&fit=crop'
+  },
+  { 
+    id: 3, 
+    date: '2025-10-05', 
+    time: '11:00 AM', 
+    title: 'JavaScript Fundamentals',
+    description: 'A deep dive into the core concepts of JavaScript. Perfect for those looking to strengthen their foundational knowledge.',
+    organizer: 'The JS Guild',
+    imageUrl: 'https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?q=80&w=1770&auto=format&fit=crop'
+  },
+  { 
+    id: 4, 
+    date: '2025-10-05', 
+    time: '03:00 PM', 
+    title: 'Building Your First Website',
+    description: 'From zero to hero! We will guide you through creating and deploying a complete personal portfolio website using HTML & CSS.',
+    organizer: 'WebDev for All',
+    imageUrl: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1770&auto=format&fit=crop'
+  },
+];
+
+// --- HELPER ICONS ---
+const ClockIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 mr-1.5 text-slate-400"><path fillRule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 0 0 0-1.5h-3.25V5Z" clipRule="evenodd" /></svg>);
+const UserGroupIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 mr-1.5 text-slate-400"><path d="M10 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM1.49 15.326a.75.75 0 0 1-.326 1.036A11.002 11.002 0 0 0 10 18c1.93 0 3.763-.468 5.33-1.31a.75.75 0 0 1-.326-1.036A9.49 9.49 0 0 0 10 13.5c-1.93 0-3.763.468-5.33 1.31Z" /><path d="M18 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM13.49 15.326a.75.75 0 0 1-.326 1.036A11.003 11.003 0 0 0 10 18c1.93 0 3.763-.468 5.33-1.31a.75.75 0 0 1-.326-1.036A9.49 9.49 0 0 0 10 13.5c-1.93 0-3.763.468-5.33 1.31Z" /></svg>);
+
+
+// --- THE REGISTRATION POP-UP (MODAL) ---
+// Added transition classes for a smooth fade-in effect.
+function RegistrationModal({ event, onClose, onRegister }) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (name && email) onRegister({ name, email });
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 transition-opacity duration-300 ease-in-out">
+      <div className="bg-white rounded-lg shadow-2xl p-6 w-full max-w-sm transition-all duration-300 ease-in-out transform scale-95 opacity-0 animate-fade-in-scale">
+        <h2 className="text-xl font-bold mb-1 text-slate-800">Register for Event</h2>
+        <p className="text-blue-600 font-semibold mb-4">{event.title}</p>
+        <form onSubmit={handleSubmit}>
+            {/* Form fields are the same as before */}
+            <div className="mb-4">
+                <label className="block text-sm font-medium text-slate-600 mb-1">Name</label>
+                <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500" required />
+            </div>
+            <div className="mb-6">
+                <label className="block text-sm font-medium text-slate-600 mb-1">Email</label>
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500" required />
+            </div>
+            <div className="flex justify-end gap-3">
+                <button type="button" onClick={onClose} className="px-4 py-2 bg-slate-200 text-slate-800 rounded-md hover:bg-slate-300">Cancel</button>
+                <button type="submit" className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Submit</button>
+            </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+
+// --- THE MAIN PAGE COMPONENT ---
+export default function InteractiveEventsPage() {
+  const [selectedEvent, setSelectedEvent] = useState(null);
+
+  // Group events by date. This logic remains the same.
+  const groupedEvents = richEventsData.reduce((acc, event) => {
+    (acc[event.date] = acc[event.date] || []).push(event);
+    return acc;
+  }, {});
+
+  // Form submission logic. This also remains the same.
+  const handleRegisterSubmit = ({ name, email }) => {
+    const existingRegistrations = JSON.parse(localStorage.getItem('eventRegistrations')) || [];
+    const newRegistration = {
+      eventName: selectedEvent.title,
+      registrantName: name,
+      registrantEmail: email,
+      registeredAt: new Date().toISOString(),
+    };
+    const updatedRegistrations = [...existingRegistrations, newRegistration];
+    localStorage.setItem('eventRegistrations', JSON.stringify(updatedRegistrations));
+    alert(`Successfully registered for ${selectedEvent.title}!`);
+    setSelectedEvent(null);
+  };
+
+  return (
+    <div className="bg-slate-50 min-h-screen font-sans">
+      <div className="max-w-3xl mx-auto py-16 px-4">
+        
+        <header className="text-center mb-12">
+          <h1 className="text-5xl font-extrabold text-slate-900 tracking-tight">Tech Workshops</h1>
+          <p className="text-slate-500 mt-3 text-lg">Your schedule for our upcoming learning events.</p>
+        </header>
+
+        <div className="space-y-12">
+          {Object.entries(groupedEvents).map(([date, events]) => (
+            <div key={date}>
+              <h2 className="text-lg font-semibold text-slate-800 pb-2 border-b-2 border-slate-200">
+                {new Date(date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })}
+              </h2>
+              
+              <ul className="mt-5 space-y-9">
+                {events.map((event) => (
+                  // --- EVENT CARD ---
+                  // This is the new, more informative event component with hover effects.
+                  <li key={event.id} className="bg-white rounded-xl shadow-md border border-slate-100 flex flex-col md:flex-row items-center overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1">
+                    
+                    <img src={event.imageUrl} alt={event.title} className="w-full md:w-48 h-40 md:h-full object-cover" />
+                    
+                    <div className="p-6 flex-1">
+                      <h3 className="text-xl font-bold text-slate-900">{event.title}</h3>
+                      
+                      <div className="flex flex-wrap items-center text-sm text-slate-600 mt-2 gap-x-4 gap-y-1">
+                          <span className="flex items-center"><ClockIcon /> {event.time}</span>
+                          <span className="flex items-center"><UserGroupIcon /> {event.organizer}</span>
+                      </div>
+                      
+                      <p className="text-slate-600 mt-3 text-sm leading-relaxed">{event.description}</p>
+                      
+                      <button 
+                        onClick={() => setSelectedEvent(event)}
+                        className="bg-blue-500 text-white font-semibold px-5 py-2 rounded-md text-sm hover:bg-blue-600 transition-colors mt-4 inline-block"
+                      >
+                        Register Now
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      
+      {selectedEvent && (
+        <RegistrationModal
+          event={selectedEvent}
+          onClose={() => setSelectedEvent(null)}
+          onRegister={handleRegisterSubmit}
+        />
+      )}
+    </div>
+  );
+}
+
+
