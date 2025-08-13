@@ -1,28 +1,4 @@
 import React, { useState } from 'react';
-
-// --- Helper Icon Components (self-contained SVGs) ---
-const LeafIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 inline-block text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-  </svg>
-);
-
-const TrophyIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 3.055V13h9.945A9.005 9.005 0 0011 3.055z" />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 21a9.004 9.004 0 009-9h-9v9z" />
-  </svg>
-);
-
-const MapPinIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-    </svg>
-);
-
-
 const Wastereduce = () => {
   const [activeTab, setActiveTab] = useState('tracker');
   const [newAction, setNewAction] = useState('');
@@ -32,7 +8,7 @@ const Wastereduce = () => {
     e.preventDefault();
     if (newAction.trim()) {
       alert(`Action logged: "${newAction}"! You've earned 10 points.`);
-      setNewAction(''); // Reset input field
+      setNewAction(''); 
     }
   };
   
@@ -111,7 +87,6 @@ const Wastereduce = () => {
             </div>
           )}
 
-          {/* Waste Management View */}
           {activeTab === 'waste' && (
             <div className="animate-fade-in">
               <Section title="Nearby Facilities Map">
@@ -157,7 +132,6 @@ const Wastereduce = () => {
   );
 };
 
-// --- Sub-components for cleaner structure ---
 
 const TabButton = ({ title, isActive, onClick }) => (
   <button
@@ -177,12 +151,6 @@ const Section = ({ title, children, className }) => (
     <h2 className="text-xl font-bold text-gray-800 mb-4">{title}</h2>
     {children}
   </div>
-);
-
-const Badge = ({ name }) => (
-    <div className="bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full flex items-center">
-      <TrophyIcon /> <span className="ml-1">{name}</span>
-    </div>
 );
 
 
