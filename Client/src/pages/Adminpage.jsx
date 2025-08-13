@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 
-// --- LOGIN SCREEN COMPONENT (WHITE THEME) ---
 const LoginScreen = ({ onLogin, password, setPassword, error }) => {
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -37,19 +36,15 @@ const LoginScreen = ({ onLogin, password, setPassword, error }) => {
     );
 };
 
-// --- ADMIN DASHBOARD COMPONENT (WHITE THEME) ---
 const Dashboard = ({ registrations, onLogout }) => {
     const [activeTab, setActiveTab] = useState('summary');
 
-    // Calculate statistics for the summary
     const totalRegistrations = registrations.length;
-    // Correctly group by 'initiative' which is what our form saves
     const registrationsByInitiative = registrations.reduce((acc, reg) => {
         acc[reg.initiative] = (acc[reg.initiative] || 0) + 1;
         return acc;
     }, {});
     
-    // Sort registrations by date to find the most recent one
     const sortedRegistrations = [...registrations].sort((a,b) => new Date(b.registeredAt) - new Date(a.registeredAt));
     const mostRecentRegistration = totalRegistrations > 0 
         ? new Date(sortedRegistrations[0].registeredAt).toLocaleString()
@@ -85,7 +80,6 @@ const Dashboard = ({ registrations, onLogout }) => {
                 </nav>
             </div>
 
-            {/* CONTENT BASED ON ACTIVE TAB */}
             {activeTab === 'summary' && (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="p-6 bg-white rounded-lg shadow-md border border-slate-200">
@@ -125,7 +119,6 @@ const Dashboard = ({ registrations, onLogout }) => {
                         </thead>
                         <tbody>
                             {sortedRegistrations.length > 0 ? sortedRegistrations.map((reg, index) => (
-                                // Corrected keys: reg.initiative, reg.registrantName, etc.
                                 <tr key={index} className="border-b border-slate-100 hover:bg-slate-50">
                                     <td className="p-4">{reg.initiative}</td>
                                     <td className="p-4 font-medium">{reg.registrantName}</td>
@@ -145,7 +138,6 @@ const Dashboard = ({ registrations, onLogout }) => {
     );
 };
 
-// --- MAIN ADMIN PAGE COMPONENT ---
 export default function AdminPage() {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [passwordInput, setPasswordInput] = useState('');
@@ -155,7 +147,6 @@ export default function AdminPage() {
     useEffect(() => {
         if (isAuthenticated) {
             try {
-                // Corrected localStorage key to 'sdg11Registrations'
                 const savedRegistrations = JSON.parse(localStorage.getItem('sdg11Registrations')) || [];
                 setRegistrations(savedRegistrations);
             } catch (err) {
@@ -166,7 +157,6 @@ export default function AdminPage() {
     }, [isAuthenticated]);
 
     const handleLogin = () => {
-        // ⚠️ WARNING: THIS IS NOT SECURE.
         const correctPassword = 'admin123'; 
 
         if (passwordInput === correctPassword) {
